@@ -1,0 +1,20 @@
+ELECTRIC GROUP LTD. — LOCAL DEVELOPMENT
+
+1. Extract this entire project folder.
+2. Open the folder that contains package.json in VS Code.
+3. In the VS Code terminal, run:
+
+   npm install
+   npm run dev
+
+4. Open the Local URL printed by Vite (usually http://localhost:5173/).
+
+For a production build:
+   npm run build
+   npm run preview
+
+The original captured HTML/CSS/media remain in place to preserve the recreated site's
+layout and animations. React 18 is installed and wired through src/main.jsx / src/App.jsx
+for adding React components. The current captured pages are still static HTML, not a
+WordPress/PHP backend; server-dependent forms and WordPress admin features need separate
+implementation if they are required.

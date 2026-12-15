@@ -1,0 +1,4 @@
+/* Electric Group branding overrides. Original captured page CSS remains intact. */
+.preloader-custom-img{max-width:240px!important;height:auto!important;object-fit:contain!important;}
+.preloader-custom-img img{max-width:100%!important;height:auto!important;}
+img[src$="electric-group-logo.webp"]{object-fit:contain;}

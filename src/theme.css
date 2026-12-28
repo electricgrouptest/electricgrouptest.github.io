@@ -1,0 +1,162 @@
+/* Theme-aware editorial handoff. Nothing here changes the cinematic reel,
+   video assets, loader, glass geometry or existing animation timings. */
+/* Keep the lettering bright/dark for most of the fade, and interpolate
+   across the midpoint instead of snapping between colours. */
+.eg-grey-chapter {
+ --eg-ink-progress:clamp(0,calc((var(--eg-light-progress,1) - .42) * 12.5),1);
+ color:rgb(calc(255 - 234 * var(--eg-ink-progress)),calc(255 - 234 * var(--eg-ink-progress)),calc(255 - 234 * var(--eg-ink-progress)));
+}
+.eg-editorial-values button {color:#737373;}
+
+html[data-eg-theme="dark"] .eg-light-chapters {
+ color:#f4f4f4;background:#151515;color-scheme:dark;
+}
+html[data-eg-theme="dark"] .eg-grey-chapter {
+ /* Mirror the light-mode progression, within a comfortable dark range. */
+ background:rgb(calc(65 - 36 * var(--eg-light-progress,1)),calc(65 - 36 * var(--eg-light-progress,1)),calc(65 - 36 * var(--eg-light-progress,1)));
+ color:#f4f4f4;
+}
+html[data-eg-theme="dark"] .eg-white-chapter {background:#151515;color:#f4f4f4;}
+html[data-eg-theme="dark"] .eg-editorial-services article {border-color:#ffffff40;}
+html[data-eg-theme="dark"] .eg-editorial-values>div {border-color:#ffffff36;}
+html[data-eg-theme="dark"] .eg-editorial-values button {color:#aaa;}
+html[data-eg-theme="dark"] .eg-editorial-values :is(.active button,button:hover,button:focus-visible) {color:#f4f4f4;}
+html[data-eg-theme="dark"] body.eg-home .eg-editorial-top a::after {border-color:#ffffff45;}
+html[data-eg-theme="dark"] body.eg-home .eg-editorial-top a::before {background:radial-gradient(circle 55px at var(--eg-hover-x,50%) var(--eg-hover-y,50%),rgb(255 255 255 / calc(var(--g-hover)*.26)),transparent 85%),#ffffff11;}
+html[data-eg-theme="dark"] .eg-innovation-film {border-color:#ffffff29;box-shadow:0 12px 32px #0004;}
+
+/* Recolour just the white wordmark, retaining the original blue EG mark.
+   Both layers share the same intrinsic size and existing hover animation. */
+body.eg-home #h #h-name {position:relative;}
+body.eg-home #h #h-name .eg-header-dark-wordmark {
+ position:absolute;inset:0;pointer-events:none;opacity:0;
+ clip-path:inset(0 0 0 38%);filter:brightness(.10);
+}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) #h-name .eg-header-dark-wordmark {opacity:1;}
+
+/* A backdrop that fades into the editorial surface, rather than a new
+   opaque navbar. This keeps the fixed controls legible over moving copy.
+   No live backdrop-filter on the full header (especially on iPhone). */
+body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) {
+ --eg-nav-surface:#fff;
+ background:linear-gradient(180deg,var(--eg-nav-surface) 0%,var(--eg-nav-surface) 70%,transparent 100%)!important;
+}
+body.eg-home #h[data-eg-surface="grey"] {--eg-nav-surface:#e6e5e7;}
+html[data-eg-theme="dark"] body.eg-home #h[data-eg-surface="grey"] {--eg-nav-surface:#1d1d1d;}
+html[data-eg-theme="dark"] body.eg-home #h[data-eg-surface="white"] {--eg-nav-surface:#151515;}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) {
+ color:#222;
+}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) :is(#h-links,#h-links a,#h-links .button-text,#eg-header-contact a,#eg-header-register,#eg-theme-toggle,#h-toggle .menu-icon) {
+ color:#222!important;text-shadow:none!important;
+}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) :is(#h-toggle,#eg-header-register)::before {
+ background:radial-gradient(circle 55px at var(--eg-hover-x,50%) var(--eg-hover-y,50%),rgb(0 0 0 / calc(var(--g-hover,0)*.14)),transparent 85%),linear-gradient(135deg,#ffffff50,transparent 55%,#0000000d),#2525250e!important;
+}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) :is(#h-toggle,#eg-header-register)::after {border-color:#25252535;}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) #eg-header-register[aria-expanded="true"] {color:#000!important;text-shadow:0 0 7px #0003!important;}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) #eg-theme-toggle {
+ border-color:#25252535;background:radial-gradient(circle at var(--eg-hover-x,50%) var(--eg-hover-y,50%),#00000012,transparent 80%),#25252509;
+}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) #eg-theme-toggle:hover {background-color:#25252517;box-shadow:0 0 12px #00000010;}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) :is(#eg-header-register,#eg-theme-toggle,#h-toggle,#eg-header-contact a):focus-visible {outline-color:#222;}
+html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) #h-toggle>.eg-menu-click-light {background:radial-gradient(ellipse at 28% 12%,#00000025,#00000010 48%,transparent);}
+@media(width > 1150px){
+ html:not([data-eg-theme="dark"]) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) #eg-header-contact::before {
+  background-image:linear-gradient(180deg,transparent,#2223 16%,#2223 84%,transparent),linear-gradient(90deg,transparent,#2224 8%,#2224 94%,transparent),linear-gradient(90deg,transparent,#2224 8%,#2224 94%,transparent);
+ }
+}
+/* Only over the bright editorial area: retain translucent glass but ensure
+   the existing white popup lettering can still be read. */
+html:not([data-eg-theme="dark"]) body.eg-home:has(#h:is([data-eg-surface="grey"],[data-eg-surface="white"])) {
+ --eg-menu-smoke:linear-gradient(150deg,rgba(16,16,16,.75),rgba(15,15,15,.68) 51%,rgba(12,12,12,.74));
+}
+
+/* When a popup opens, put the same backing behind the existing dim layer
+   and expanding glass, instead of painting over the travelling bubble.
+   The overlay lock stays active until the closing animation settles. */
+body.eg-home.eg-overlay-locked #h:is([data-eg-surface="grey"],[data-eg-surface="white"]) {background:transparent!important;}
+body.eg-home.eg-overlay-locked:has(#h:is([data-eg-surface="grey"],[data-eg-surface="white"])) #eg-header-root::before {
+ content:"";position:fixed;inset:0 0 auto;height:var(--eg-header-height,106px);
+ pointer-events:none;z-index:1095;
+ --eg-popup-nav-surface:#fff;
+ background:linear-gradient(180deg,var(--eg-popup-nav-surface) 0%,var(--eg-popup-nav-surface) 70%,transparent 100%);
+}
+body.eg-home.eg-overlay-locked:has(#h[data-eg-surface="grey"]) #eg-header-root::before {--eg-popup-nav-surface:#e6e5e7;}
+html[data-eg-theme="dark"] body.eg-home.eg-overlay-locked:has(#h[data-eg-surface="grey"]) #eg-header-root::before {--eg-popup-nav-surface:#1d1d1d;}
+html[data-eg-theme="dark"] body.eg-home.eg-overlay-locked:has(#h[data-eg-surface="white"]) #eg-header-root::before {--eg-popup-nav-surface:#151515;}
+
+/* Neutral dark-mode canvas. The original midnight skin was a navy gradient
+   on the fixed phase backdrop, visible in the frame gutters and between
+   chapters even when the editorial surfaces were already charcoal.
+   Recolour the canvas only; photographic colour grading stays untouched. */
+html[data-eg-theme="dark"],
+html[data-eg-theme="dark"] body.eg-home,
+html[data-eg-theme="dark"] body.eg-home #main,
+html[data-eg-theme="dark"] body.eg-home .eg-phase {
+ --eg-skin:#171717;
+ background:#171717;
+}
+body.eg-home .eg-phase::before {
+ background:radial-gradient(ellipse at 28% 12%,#222 0%,transparent 58%),radial-gradient(ellipse at 80% 100%,#1e1e1e 0%,transparent 62%),linear-gradient(145deg,#191919,#111 65%,#171717);
+}
+body.eg-home .eg-phase::after {
+ background:linear-gradient(135deg,#d5d5d5 0%,#777 55%,#bdbdbd 100%);
+}
+@media(max-width:759px){
+ html[data-eg-theme="dark"],html[data-eg-theme="dark"] body.eg-home {
+  background:#141414!important;
+ }
+ html[data-eg-theme="dark"] body.eg-home .eg-stage {background:#141414;}
+}
+
+
+/* Theme toggle only: match all the original endpoint colours, interpolate
+   the solid backgrounds together, and leave transforms/scroll animations
+   untouched. Registering the two gradient stops makes the header fade
+   between its existing light and dark fills instead of replacing an image. */
+@property --eg-nav-surface {
+ syntax:"<color>";
+ inherits:true;
+ initial-value:#fff;
+}
+@property --eg-popup-nav-surface {
+ syntax:"<color>";
+ inherits:true;
+ initial-value:#fff;
+}
+@media(prefers-reduced-motion:no-preference){
+ html.eg-theme-fading,
+ html.eg-theme-fading body.eg-home,
+ html.eg-theme-fading body.eg-home :is(#main,.eg-phase,.eg-stage,.eg-light-chapters,.eg-grey-chapter,.eg-white-chapter,.eg-mission-viewport) {
+  transition:background-color .72s cubic-bezier(.42,0,.58,1),color .72s cubic-bezier(.42,0,.58,1);
+ }
+ html.eg-theme-fading body.eg-home .eg-phase::before,
+ html.eg-theme-fading body.eg-home .eg-phase::after {
+  transition:opacity .72s cubic-bezier(.42,0,.58,1);
+ }
+ /* The header's scroll movement uses JS/native timelines. Only the paint
+    property is transitioned here, never translate, scale or opacity. */
+ html.eg-theme-fading.eg-nav-ready:not(.eg-intro) body.eg-home #h:is([data-eg-surface="grey"],[data-eg-surface="white"]){
+  transition:--eg-nav-surface .72s cubic-bezier(.42,0,.58,1)!important;
+ }
+ html.eg-theme-fading body.eg-home.eg-overlay-locked #eg-header-root::before{
+  transition:--eg-popup-nav-surface .72s cubic-bezier(.42,0,.58,1);
+ }
+ html.eg-theme-fading body.eg-home #h :is(#h-links a,#h-links .button-text,#eg-header-contact a,#eg-header-register,#eg-theme-toggle,#h-toggle .menu-icon) {
+  transition:color .72s cubic-bezier(.42,0,.58,1),text-shadow .72s ease,border-color .72s ease,background-color .72s ease!important;
+ }
+ html.eg-theme-fading body.eg-home #h #h-name .eg-header-dark-wordmark {
+  transition:opacity .72s cubic-bezier(.42,0,.58,1),transform 440ms cubic-bezier(.21,1.48,.42,1),filter 260ms ease;
+ }
+ html.eg-theme-fading body.eg-home :is(.eg-editorial-services article,.eg-editorial-values>div,.eg-editorial-values button,.eg-innovation-film),
+ html.eg-theme-fading body.eg-home .eg-editorial-top a::after {
+  transition:color .72s cubic-bezier(.42,0,.58,1),border-color .72s cubic-bezier(.42,0,.58,1),box-shadow .72s ease;
+ }
+ html.eg-theme-fading .eg-scroll-progress {
+  transition:opacity .25s ease,visibility 0s,color .72s ease,background-color .72s ease,border-color .72s ease;
+ }
+ html.eg-theme-fading .eg-scroll-progress :is(.eg-scroll-ring-track,.eg-scroll-ring-fill) {
+  transition:stroke .72s ease;
+ }
+}

@@ -1,0 +1,87 @@
+/* Electric Group typography — original, shared type rules. */
+:root {
+  --eg-type-ui: 'Manrope', Arial, Helvetica, sans-serif;
+  --eg-type-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-serif: var(--eg-type-display);
+  --font-mono: var(--eg-type-ui);
+}
+body { font-family: var(--eg-type-ui); }
+.eg-phase { --eg-ui-font: var(--eg-type-ui); --eg-display-font: var(--eg-type-display); font-family: var(--eg-type-ui); }
+body.eg-home #h, body.eg-home #h #h-links, body.eg-home #h #h-links a,
+body.eg-home #h #eg-header-register, body.eg-home #h #eg-header-contact a {
+  font-family: var(--eg-type-ui);
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+body.eg-home .eg-phase #eg-heading { font-family: var(--eg-type-display); font-weight: 400; }
+.eg-phase .eg-outlook-kicker, .eg-phase .eg-mission-kicker, .eg-phase .eg-panel-kicker,
+.eg-phase .eg-kicker, .eg-footer-kicker, .eg-footer-location-label,
+.eg-editorial-services small, .eg-editorial-values > small, .eg-editorial-aside small {
+  font-family: var(--eg-type-ui); text-transform: uppercase;
+}
+.eg-light-chapters, .eg-editorial-top p, .eg-editorial-aside p,
+.eg-editorial-services p, .eg-editorial-values p { font-family: var(--eg-type-ui); }
+.eg-editorial-top h2, .eg-editorial-services h3, .eg-editorial-values button {
+  font-family: var(--eg-type-ui); font-weight: 400;
+}
+.eg-editorial-top a, .eg-site-footer .eg-footer-cta, .eg-footer-bottom nav a,
+.eg-footer-back-top { font-family: var(--eg-type-ui); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.eg-site-footer, .eg-footer-copyright { font-family: var(--eg-type-ui); }
+.eg-footer-copyright { text-transform: none; }
+.button-text, .eg-text-roll { white-space: nowrap; }
+
+/* Reference-matched header: monospaced navigation, natural-case controls. */
+:root { --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+body.eg-home #h #h-links, body.eg-home #h #h-links a {
+ font-family: var(--font-mono); font-weight:400; letter-spacing:.045em; text-transform:uppercase;
+}
+body.eg-home #h #eg-header-register, body.eg-home #h #eg-header-contact a {
+ font-family:Arial,Helvetica,sans-serif; font-weight:400; letter-spacing:0; text-transform:none;
+}
+.eg-signature-number,.eg-signature-status,.eg-signature-company,.eg-signature-foot{font-family:Arial,Helvetica,sans-serif;}
+.eg-signature-tagline{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;}
+
+/* Fixed-size header, independent of viewport width. */
+body.eg-home #h #h-links, body.eg-home #h #h-links a {font-family: 'Courier New', monospace; font-size:16px!important; font-weight:700!important; letter-spacing:0; line-height:1.25;}
+body.eg-home #h #eg-header-register {font-size:13px!important; font-weight:700!important; width:112px!important; min-width:112px!important; max-width:112px!important; height:36px!important;}
+body.eg-home #h #eg-header-contact a {font-size:13px!important; font-weight:400!important; letter-spacing:0;}
+body.eg-home #h #eg-header-contact svg {width:14px;height:14px;}
+@media(min-width:760px){
+ body.eg-home #h #h-name {width:132px!important;inline-size:132px!important;}
+ body.eg-home #h #h-name img {width:132px!important;}
+ body.eg-home #h #h-links {display:flex;gap:32px!important;justify-content:center;}
+ body.eg-home #h #h-actions {row-gap:20px;}
+}
+@media(min-width:760px) and (max-width:1150px){
+ body.eg-home #h #h-actions {grid-template-rows:36px 24px 22px;row-gap:12px;}
+ body.eg-home #h #eg-header-contact {grid-column:1 / 4;grid-row:3;justify-self:center;flex-direction:row;gap:22px;}
+}
+@media(max-width:759px){
+ body.eg-home #h #h-links,body.eg-home #h #h-links a {font-size:12px!important;}
+ body.eg-home #h #eg-header-register {font-size:13px!important;width:88px!important;min-width:88px!important;max-width:88px!important;height:30px!important;}
+ body.eg-home #h #eg-header-contact a {font-size:11px!important;}
+}
+
+/* Keep header text at a fixed CSS pixel size across viewport widths. */
+@media(max-width:759px){
+ body.eg-home #h #h-links,body.eg-home #h #h-links a {font-size:16px!important;gap:16px!important;}
+ body.eg-home #h #eg-header-register {font-size:13px!important;}
+ body.eg-home #h #eg-header-contact a {font-size:13px!important;}
+}
+body.eg-home #h #h-links a .button-text,body.eg-home #h #h-links a .button-text span {font-size:inherit!important;font-weight:inherit!important;line-height:1.25;}
+
+/* One persistent contact element; CSS alone controls its responsive position. */
+body.eg-home #h #eg-header-contact { pointer-events:auto; translate:none; margin:0; }
+body.eg-home #h #eg-header-contact a span { position:static; width:auto; height:auto; overflow:visible; clip-path:none; }
+@media (width <= 1150px) {
+ body.eg-home #h #h-actions { grid-template-rows:36px 24px 22px!important; grid-row:1 / 4; }
+ body.eg-home #h #eg-header-contact { grid-column:1 / 4; grid-row:3; justify-self:center; align-self:center; flex-direction:row; align-items:center; gap:22px; position:static; }
+}
+@media (width > 1150px) {
+ body.eg-home #h #eg-header-contact { grid-column:3; grid-row:1 / 3; justify-self:end; align-self:center; flex-direction:column; align-items:flex-start; gap:5px; margin-right:50px; position:static; }
+}
+@media (max-width:759px) {
+ body.eg-home #h #h-actions { grid-template-rows:44px 28px 20px!important; }
+ body.eg-home #h #eg-header-contact { gap:12px; }
+}

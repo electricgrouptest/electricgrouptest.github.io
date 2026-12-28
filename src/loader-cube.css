@@ -1,0 +1,45 @@
+/* Original halftone cube animation, converted from the supplied footage to
+   a real transparent foreground image. No video keying or extra video decoder
+   on the device; the Toronto background continues exactly as before. */
+.eg-loader .eg-signature .eg-cube-progress {
+ display:flex;flex-direction:column;align-items:center;
+ --eg-cube-size:min(264px,66vw,36svh);
+}
+.eg-loader .eg-signature .eg-loader-cube {
+ position:relative;flex:none;
+ width:var(--eg-cube-size);height:var(--eg-cube-size);
+ background-size:contain;background-position:center;background-repeat:no-repeat;
+ pointer-events:none;
+}
+.eg-loader .eg-signature .eg-loader-cube picture {
+ display:block;width:100%;height:100%;
+}
+.eg-loader .eg-signature .eg-loader-cube img {
+ display:block;width:100%;height:100%;max-width:none;
+ object-fit:contain;border-radius:0;
+ filter:none;animation:none;opacity:0;
+}
+.eg-loader .eg-signature .eg-loader-cube.is-ready img {opacity:1;}
+.eg-loader .eg-signature .eg-cube-readout {
+ display:flex;flex-direction:column;align-items:center;
+ margin-top:clamp(2px,1svh,8px);text-shadow:0 1px 9px #000b;
+}
+.eg-loader .eg-signature .eg-cube-readout .eg-signature-number {
+ font-size:clamp(22px,4.8svh,38px);
+ line-height:1.05;letter-spacing:-1px;
+}
+.eg-loader .eg-signature .eg-signature-foot {
+ white-space:normal;text-wrap:balance;
+ line-height:1.6;letter-spacing:clamp(.7px,.3vw,1.6px);
+ padding-inline:6px;
+}
+.eg-loader .eg-signature .eg-signature-foot b {margin:0 3px;}
+@media(max-height:520px){
+ .eg-loader .eg-signature .eg-cube-progress{--eg-cube-size:min(200px,60vw,33svh);}
+ .eg-loader .eg-signature .eg-cube-readout .eg-signature-number{font-size:clamp(16px,5svh,26px);}
+}
+
+/* Keep the mobile animated image on its own stable compositing surface. */
+@media(max-width:759px), (hover:none) and (pointer:coarse){
+ .eg-loader .eg-signature .eg-loader-cube{contain:layout paint;transform:translateZ(0);backface-visibility:hidden;}
+}

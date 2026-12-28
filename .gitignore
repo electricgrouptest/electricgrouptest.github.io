@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+# macOS
+.DS_Store
+__MACOSX/
+._*
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Local development
+.vscode/
+.idea/
+*.log
+*.zip
+*.bak
+COMPANY-CONTENT-SOURCES.md
+scripts/

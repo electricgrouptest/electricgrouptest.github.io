@@ -1,0 +1,31 @@
+/* Electric Group shared foundation. */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:10px;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:400 16px/1.5 Manrope,Arial,sans-serif;background:#141619;color:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,p,figure{margin:0}button,input,select,textarea{font:inherit}a{color:inherit}img,svg,video,canvas{display:block;max-width:100%}img,video{height:auto}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+:root{--font-serif:'Bodoni Moda',Georgia,serif;--font-mono:Manrope,Arial,sans-serif;--icon-unit:1px;--space-md:20px;--section-padding-inline:clamp(16px,3vw,48px);--o3:cubic-bezier(.33,1,.68,1);--o4:cubic-bezier(.25,1,.5,1);--o6:cubic-bezier(.19,1,.22,1)}
+#h{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px var(--section-padding-inline);font:400 13px/1.2 Manrope,Arial,sans-serif;color:white;z-index:1100;pointer-events:auto}
+#h-name,#h-links a{text-decoration:none}#h-actions,#h-links{display:flex;align-items:center;gap:24px}#h-menu{margin:0}#h-toggle{list-style:none;cursor:pointer;display:grid;place-items:center;color:inherit}#h-toggle::-webkit-details-marker{display:none}.menu-icon{display:grid;place-items:center}.button-text{display:block;overflow:hidden;height:1.25em;line-height:1.25em}.button-text>span{display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}a:hover .button-text>span,a:focus-visible .button-text>span{transform:translateY(-100%)}.skip-link{position:fixed;top:8px;left:8px;z-index:999999;background:#fff;color:#111;padding:10px;transform:translateY(-200%)}.skip-link:focus{transform:none}
+@media(prefers-reduced-motion:reduce){.button-text>span{transition:none}}
+
+/* Lock the root viewport, not the sticky homepage stage. The gutter prevents
+   the navbar and bubble anchors from shifting when the scrollbar disappears. */
+html.eg-overlay-locked{overflow:hidden!important;overscroll-behavior:none;scrollbar-gutter:stable;scroll-behavior:auto!important;}
+html.eg-overlay-locked .eg-expertise-inner,
+html.eg-overlay-locked #eg-diagonal-menu .eg-diagonal-links{overscroll-behavior:contain;}
+
+/* Ambient focus layer: above the paused homepage, below the live navigation
+   windows (1098+). Reuse shared overlay ownership so a menu-to-window handoff
+   never flashes the full-bright homepage between the two animations. */
+body.eg-home::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1097;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,rgba(10,15,22,.34) 0%,rgba(6,10,16,.48) 60%,rgba(3,7,12,.68) 100%);
+  opacity:0;
+  transition:opacity 520ms cubic-bezier(.25,.65,.3,1);
+}
+body.eg-home.eg-overlay-locked::after{opacity:1;}
+@media(prefers-reduced-motion:reduce){body.eg-home::after{transition:none;}}
